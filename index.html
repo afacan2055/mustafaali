@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abime Özel 👊</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Playfair+Display:ital,wght@1,600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --accent: #d4af37;
+            --bg: #e5e5e5;
+            --envelope-color: #2c3e50;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ZARF YAPISI */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 200px;
+            background: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.6s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Zarfın Kapağı */
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            border-top: 110px solid #1a252f;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+            z-index: 2;
+        }
+
+        /* Mektup Kağıdı (Başlangıçta zarfın içinde gizli) */
+        .letter {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            background: white;
+            padding: 30px;
+            box-sizing: border-box;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            overflow-y: auto;
+            max-width: 400px;
+            max-height: 500px;
+        }
+
+        /* AÇILDIĞINDAKİ DEĞİŞİMLER */
+        .container.open .envelope-wrapper {
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            pointer-events: none; /* Tıklanabilirliği kapatır */
+        }
+
+        .container.open .letter {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            position: relative;
+            z-index: 100;
+            width: 85%;
+            height: auto;
+            min-height: 300px;
+        }
+
+        .text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .text strong {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .seal {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            z-index: 3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 15%;
+            color: var(--primary);
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+            transition: opacity 0.5s;
+        }
+
+        .container.open .hint {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="seal">A</div>
+        </div>
+
+        <div class="letter" id="letter">
+            <div class="text">
+                <strong>Canım Abime,</strong>
+                Bazı bağlar vardır, araya kan bağı girmesine gerek kalmaz. Sen benim için tam olarak öylesin. <br><br>
+                Öz abim olsan seni ancak bu kadar sevebilirdim. Her düştüğümde arkamda olduğunu bilmek, o güveni hissetmek benim için dünyalara bedel. <br><br>
+                Sadece bir abi değil, gerçek bir dost ve her zaman örnek aldığım bir yol gösterici oldun. <br><br>
+                Varlığın hayatıma büyük bir güç katıyor. Seni çok seviyorum kral, iyi ki hayatımdasın! 👊
+            </div>
+        </div>
+
+        <div class="hint">Abime Küçük Bir Sürpriz ✉️<br><small>(Tıkla)</small></div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const container = document.getElementById('mainContainer');
+
+        envelope.addEventListener('click', () => {
+            const pwd = prompt("Şifreyi gir (abi):");
+
+            if (pwd && pwd.toLowerCase() === "abi") {
+                container.classList.add('open');
+                
+                confetti({
+                    particleCount: 200,
+                    spread: 90,
+                    origin: { y: 0.6 },
+                    colors: ['#1a3a5f', '#d4af37', '#ffffff']
+                });
+            } else if (pwd !== null) {
+                alert("Hatalı şifre! 🤨");
+            }
+        });
+    </script>
+</body>
+</html>
